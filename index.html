@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextEaglesTeam - Global Network Marketing Lideri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero-gradient { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .fade-in { opacity: 0; transform: translateY(30px); animation: fadeInUp 0.8s ease forwards; }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        .video-overlay { background: rgba(0,0,0,0.7); }
+        .pulse-animation { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .gradient-text { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .mobile-menu { display: none; flex-direction: column; background: white; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); padding: 1rem; margin-top: 1rem; }
+        .mobile-menu.active { display: flex; }
+        .mobile-menu a { padding: 0.75rem 1rem; color: #374151; text-decoration: none; border-radius: 6px; margin: 0.25rem 0; transition: all 0.3s ease; }
+        .mobile-menu a:hover { background: #f3f4f6; color: #667eea; }
+        .social-float { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 1000; display: flex; flex-direction: column; gap: 10px; }
+        .social-float a { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .social-float a:hover { transform: scale(1.1); }
+        .stats-counter { font-size: 2.5rem; font-weight: bold; }
+        .video-thumbnail { position: relative; cursor: pointer; overflow: hidden; border-radius: 12px; }
+        .video-thumbnail::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.3); z-index: 1; transition: all 0.3s ease; }
+        .video-thumbnail:hover::before { background: rgba(0,0,0,0.1); }
+        .play-button { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2; width: 80px; height: 80px; background: rgba(255,255,255,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #667eea; transition: all 0.3s ease; }
+        .play-button:hover { background: white; transform: translate(-50%, -50%) scale(1.1); }
+    </style>
+</head>
+<body class="font-sans">
+    <!-- Floating Social Media -->
+    <div class="social-float">
+        <a href="#" class="bg-blue-600 hover:bg-blue-700" title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="#" class="bg-blue-400 hover:bg-blue-500" title="Twitter">
+            <i class="fab fa-twitter"></i>
+        </a>
+        <a href="#" class="bg-blue-800 hover:bg-blue-900" title="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="#" class="bg-pink-600 hover:bg-pink-700" title="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="#" class="bg-red-600 hover:bg-red-700" title="YouTube">
+            <i class="fab fa-youtube"></i>
+        </a>
+        <a href="#" class="bg-green-500 hover:bg-green-600" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold gradient-text">
+                    <i class="fas fa-network-wired mr-2"></i>
+                    NextEaglesTeam
+                </div>
+                
+                <div class="hidden md:flex space-x-6">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Ana Sayfa</a>
+                    <a href="#products" class="nav-link text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Ürünler</a>
+                    <a href="#team" class="nav-link text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Lider Kadro</a>
+                    <a href="#certificates" class="nav-link text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Sertifikalar</a>
+                    <a href="#backoffice" class="nav-link text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Back Office</a>
+                    <a href="#about" class="nav-link text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Hakkımızda</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-blue-600 transition duration-300 font-medium">İletişim</a>
+                </div>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700 text-xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <div id="mobile-menu" class="mobile-menu">
+                <a href="#home">Ana Sayfa</a>
+                <a href="#products">Ürünler</a>
+                <a href="#team">Lider Kadro</a>
+                <a href="#certificates">Sertifikalar</a>
+                <a href="#backoffice">Back Office</a>
+                <a href="#about">Hakkımızda</a>
+                <a href="#contact">İletişim</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient text-white pt-20 min-h-screen flex items-center">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                        Global Network Marketing'de 
+                        <span class="text-yellow-300">Lider</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl mb-8 opacity-90">
+                        15 ülkede 25,000+ üye ile dünya çapında başarı hikayeleri yazıyoruz. 
+                        Finansal özgürlük yolculuğunuzda yanınızdayız.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-yellow-400 text-gray-900 px-8 py-4 rounded-full font-bold text-lg hover:bg-yellow-300 transition duration-300 pulse-animation">
+                            <i class="fas fa-rocket mr-2"></i>
+                            Hemen Başla
+                        </button>
+                        <button class="border-2 border-white text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-gray-900 transition duration-300">
+                            <i class="fas fa-play mr-2"></i>
+                            Tanıtım Videosu
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <div class="relative">
+                        <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl p-8 border border-white border-opacity-20">
+                            <div class="grid grid-cols-2 gap-6 text-center">
+                                <div>
+                                    <div class="stats-counter text-yellow-300" data-target="25000">0</div>
+                                    <div class="text-sm opacity-80">Aktif Üye</div>
+                                </div>
+                                <div>
+                                    <div class="stats-counter text-yellow-300" data-target="15">0</div>
+                                    <div class="text-sm opacity-80">Ülke</div>
+                                </div>
+                                <div>
+                                    <div class="stats-counter text-yellow-300" data-target="8">0</div>
+                                    <div class="text-sm opacity-80">Yıllık Deneyim</div>
+                                </div>
+                                <div>
+                                    <div class="stats-counter text-yellow-300" data-target="98">0</div>
+                                    <div class="text-sm opacity-80">% Başarı</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Videos Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Firmamızı Tanıyın</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Hikayemizi, değerlerimizi ve global başarılarımızı videolarımızla keşfedin
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-8 mb-12">
+                <!-- Main Company Video -->
+                <div class="fade-in">
+                    <div class="video-thumbnail bg-gradient-to-br from-blue-600 to-purple-700 aspect-video rounded-2xl" onclick="playVideo('main-video')">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="absolute bottom-6 left-6 text-white z-10">
+                            <h3 class="text-2xl font-bold mb-2">Şirket Hikayemiz</h3>
+                            <p class="opacity-80">8 yıllık başarı yolculuğumuz</p>
+                            <span class="text-sm bg-black bg-opacity-30 px-3 py-1 rounded-full mt-2 inline-block">6:30</span>
+                        </div>
+                    </div>
+                    <div id="main-video" class="hidden mt-4">
+                        <video class="w-full aspect-video rounded-2xl" controls>
+                            <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4" type="video/mp4">
+                            Tarayıcınız video oynatmayı desteklemiyor.
+                        </video>
+                    </div>
+                </div>
+                
+                <!-- Leadership Video -->
+                <div class="fade-in">
+                    <div class="video-thumbnail bg-gradient-to-br from-green-600 to-teal-700 aspect-video rounded-2xl" onclick="playVideo('leadership-video')">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="absolute bottom-6 left-6 text-white z-10">
+                            <h3 class="text-2xl font-bold mb-2">Liderlik Felsefemiz</h3>
+                            <p class="opacity-80">Başarılı liderlerimizin deneyimleri</p>
+                            <span class="text-sm bg-black bg-opacity-30 px-3 py-1 rounded-full mt-2 inline-block">4:15</span>
+                        </div>
+                    </div>
+                    <div id="leadership-video" class="hidden mt-4">
+                        <video class="w-full aspect-video rounded-2xl" controls>
+                            <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4" type="video/mp4">
+                            Tarayıcınız video oynatmayı desteklemiyor.
+                        </video>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Videos Grid -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="fade-in">
+                    <div class="video-thumbnail bg-gradient-to-br from-purple-600 to-pink-700 aspect-video rounded-xl" onclick="playVideo('success-stories')">
+                        <div class="play-button" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white z-10">
+                            <h4 class="text-lg font-bold">Başarı Hikayeleri</h4>
+                            <span class="text-xs bg-black bg-opacity-30 px-2 py-1 rounded-full">3:45</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <div class="video-thumbnail bg-gradient-to-br from-orange-600 to-red-700 aspect-video rounded-xl" onclick="playVideo('global-expansion')">
+                        <div class="play-button" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white z-10">
+                            <h4 class="text-lg font-bold">Global Genişleme</h4>
+                            <span class="text-xs bg-black bg-opacity-30 px-2 py-1 rounded-full">5:20</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <div class="video-thumbnail bg-gradient-to-br from-indigo-600 to-blue-700 aspect-video rounded-xl" onclick="playVideo('training-system')">
+                        <div class="play-button" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white z-10">
+                            <h4 class="text-lg font-bold">Eğitim Sistemi</h4>
+                            <span class="text-xs bg-black bg-opacity-30 px-2 py-1 rounded-full">7:10</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Products Section -->
+    <section id="products" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Özel Niş Ürünlerimiz</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Sektörde öncü olan premium ürünlerimiz ve özel çözümlerimizi keşfedin
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Premium Product 1 -->
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-100 rounded-2xl shadow-xl overflow-hidden card-hover fade-in">
+                    <div class="h-48 bg-gradient-to-br from-blue-500 to-indigo-600 relative">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-brain text-6xl text-white opacity-80"></i>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-yellow-400 text-yellow-900 px-3 py-1 rounded-full text-xs font-bold">YENİ</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800">NeuroBoost Premium</h3>
+                        <p class="text-gray-600 mb-6">Beyin performansını artıran özel formülasyonlu nootropik takviye. Bilişsel fonksiyonları destekler ve odaklanmayı artırır.</p>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-3xl font-bold text-blue-600">₺2,500</span>
+                            <span class="text-sm text-gray-500">/ aylık paket</span>
+                        </div>
+                        <ul class="text-sm text-gray-600 mb-8 space-y-2">
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>30 günlük premium formül</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Doktor onaylı bileşenler</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Ücretsiz kargo</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Para iade garantisi</li>
+                        </ul>
+                        <button class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-4 rounded-xl font-bold hover:from-blue-700 hover:to-indigo-700 transition duration-300">
+                            <i class="fas fa-shopping-cart mr-2"></i>
+                            Detayları İncele
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Premium Product 2 -->
+                <div class="bg-gradient-to-br from-green-50 to-emerald-100 rounded-2xl shadow-xl overflow-hidden card-hover fade-in">
+                    <div class="h-48 bg-gradient-to-br from-green-500 to-emerald-600 relative">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-leaf text-6xl text-white opacity-80"></i>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-red-400 text-red-900 px-3 py-1 rounded-full text-xs font-bold">POPÜLER</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800">VitalGreen Detox</h3>
+                        <p class="text-gray-600 mb-6">Organik süper gıdalardan elde edilen detoks formülü. Vücudu arındırır ve enerji seviyesini yükseltir.</p>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-3xl font-bold text-green-600">₺1,800</span>
+                            <span class="text-sm text-gray-500">/ aylık paket</span>
+                        </div>
+                        <ul class="text-sm text-gray-600 mb-8 space-y-2">
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>100% organik bileşenler</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>21 günlük detoks programı</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Beslenme rehberi dahil</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Uzman desteği</li>
+                        </ul>
+                        <button class="w-full bg-gradient-to-r from-green-600 to-emerald-600 text-white py-4 rounded-xl font-bold hover:from-green-700 hover:to-emerald-700 transition duration-300">
+                            <i class="fas fa-shopping-cart mr-2"></i>
+                            Detayları İncele
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Premium Product 3 -->
+                <div class="bg-gradient-to-br from-purple-50 to-pink-100 rounded-2xl shadow-xl overflow-hidden card-hover fade-in">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 to-pink-600 relative">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-gem text-6xl text-white opacity-80"></i>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-purple-400 text-purple-900 px-3 py-1 rounded-full text-xs font-bold">ÖZEL</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800">BeautyLux Collagen</h3>
+                        <p class="text-gray-600 mb-6">Yüksek kaliteli deniz kolajeninden üretilen anti-aging formülü. Cilt sağlığını destekler ve gençlik görünümü sağlar.</p>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-3xl font-bold text-purple-600">₺3,200</span>
+                            <span class="text-sm text-gray-500">/ aylık paket</span>
+                        </div>
+                        <ul class="text-sm text-gray-600 mb-8 space-y-2">
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Premium deniz kolajen</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Hyaluronik asit içerir</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Vitamin C ve E desteği</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Lüks ambalaj</li>
+                        </ul>
+                        <button class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 rounded-xl font-bold hover:from-purple-700 hover:to-pink-700 transition duration-300">
+                            <i class="fas fa-shopping-cart mr-2"></i>
+                            Detayları İncele
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product Categories -->
+            <div class="mt-16 grid md:grid-cols-4 gap-6">
+                <div class="text-center fade-in">
+                    <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-capsules text-2xl text-white"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold text-gray-800 mb-2">Sağlık Takviyeleri</h4>
+                    <p class="text-gray-600 text-sm">Premium kalitede doğal takviyeler</p>
+                </div>
+                
+                <div class="text-center fade-in">
+                    <div class="w-20 h-20 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-spa text-2xl text-white"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold text-gray-800 mb-2">Güzellik & Bakım</h4>
+                    <p class="text-gray-600 text-sm">Lüks cilt bakım ürünleri</p>
+                </div>
+                
+                <div class="text-center fade-in">
+                    <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-dumbbell text-2xl text-white"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold text-gray-800 mb-2">Fitness & Spor</h4>
+                    <p class="text-gray-600 text-sm">Performans artırıcı ürünler</p>
+                </div>
+                
+                <div class="text-center fade-in">
+                    <div class="w-20 h-20 bg-gradient-to-br from-orange-500 to-red-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-home text-2xl text-white"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold text-gray-800 mb-2">Ev & Yaşam</h4>
+                    <p class="text-gray-600 text-sm">Yaşam kalitesini artıran çözümler</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Team Section -->
+    <section id="team" class="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Lider Kadrolarımız</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Network marketing dünyasında başarıya ulaşmış, deneyimli ve vizyoner liderlerimizle tanışın
+                </p>
+            </div>
+            
+            <!-- Turkish Leaders -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-center text-gray-800 mb-8">Türkiye Lider Kadrosu</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- CEO -->
+                    <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover fade-in">
+                        <div class="bg-gradient-to-br from-blue-600 to-indigo-700 p-6 text-center text-white">
+                            <div class="w-24 h-24 bg-white bg-opacity-20 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-crown text-3xl"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-2">Ahmet YILMAZ</h4>
+                            <p class="text-blue-200 font-semibold">CEO & Kurucu</p>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-3 text-sm text-gray-600 mb-6">
+                                <div class="flex items-center">
+                                    <i class="fas fa-calendar text-blue-500 mr-3"></i>
+                                    <span>8 Yıl Network Marketing Deneyimi</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-users text-green-500 mr-3"></i>
+                                    <span>12,000+ Kişilik Takım</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-trophy text-yellow-500 mr-3"></i>
+                                    <span>Diamond Elite Seviye</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-globe text-purple-500 mr-3"></i>
+                                    <span>15 Ülkede Operasyon</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-center space-x-3 mb-4">
+                                <a href="#" class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition duration-300">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-blue-400 rounded-full flex items-center justify-center text-white hover:bg-blue-500 transition duration-300">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center text-white hover:bg-pink-700 transition duration-300">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </div>
+                            <button class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 rounded-xl font-semibold hover:from-blue-700 hover:to-indigo-700 transition duration-300">
+                                Profili İncele
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sales Director -->
+                    <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover fade-in">
+                        <div class="bg-gradient-to-br from-green-600 to-emerald-700 p-6 text-center text-white">
+                            <div class="w-24 h-24 bg-white bg-opacity-20 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-chart-line text-3xl"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-2">Fatma KAYA</h4>
+                            <p class="text-green-200 font-semibold">Satış Direktörü</p>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-3 text-sm text-gray-600 mb-6">
+                                <div class="flex items-center">
+                                    <i class="fas fa-calendar text-blue-500 mr-3"></i>
+                                    <span>6 Yıl Network Marketing Deneyimi</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-users text-green-500 mr-3"></i>
+                                    <span>8,500+ Kişilik Takım</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-star text-yellow-500 mr-3"></i>
+                                    <span>Platinum Pro Seviye</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-award text-purple-500 mr-3"></i>
+                                    <span>Yılın Lideri Ödülü</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-center space-x-3 mb-4">
+                                <a href="#" class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition duration-300">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center text-white hover:bg-pink-700 transition duration-300">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white hover:bg-red-700 transition duration-300">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                            </div>
+                            <button class="w-full bg-gradient-to-r from-green-600 to-emerald-600 text-white py-3 rounded-xl font-semibold hover:from-green-700 hover:to-emerald-700 transition duration-300">
+                                Profili İncele
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Marketing Manager -->
+                    <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover fade-in">
+                        <div class="bg-gradient-to-br from-purple-600 to-pink-700 p-6 text-center text-white">
+                            <div class="w-24 h-24 bg-white bg-opacity-20 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-bullhorn text-3xl"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-2">Mehmet ÖZKAN</h4>
+                            <p class="text-purple-200 font-semibold">Pazarlama Müdürü</p>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-3 text-sm text-gray-600 mb-6">
+                                <div class="flex items-center">
+                                    <i class="fas fa-calendar text-blue-500 mr-3"></i>
+                                    <span>5 Yıl Network Marketing Deneyimi</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-users text-green-500 mr-3"></i>
+                                    <span>6,200+ Kişilik Takım</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-gem text-yellow-500 mr-3"></i>
+                                    <span>Gold Elite Seviye</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-rocket text-purple-500 mr-3"></i>
+                                    <span>Hızlı Büyüme Uzmanı</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-center space-x-3 mb-4">
+                                <a href="#" class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition duration-300">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-blue-400 rounded-full flex items-center justify-center text-white hover:bg-blue-500 transition duration-300">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white hover:bg-red-700 transition duration-300">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                            </div>
+                            <button class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-xl font-semibold hover:from-purple-700 hover:to-pink-700 transition duration-300">
+                                Profili İncele
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- International Leaders -->
+            <div>
+                <h3 class="text-2xl font-bold text-center text-gray-800 mb-8">Uluslararası Lider Kadrolarımız</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Germany Leader -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 text-center card-hover fade-in">
+                        <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-yellow-500 rounded-full mx-auto mb-4 flex items-center justify-center text-2xl">
+                            🇩🇪
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-800 mb-2">Hans MÜLLER</h4>
+                        <p class="text-red-600 font-semibold mb-3">Almanya Bölge Lideri</p>
+                        <div class="text-sm text-gray-600 space-y-1 mb-4">
+                            <p><i class="fas fa-users mr-2"></i>3,200+ Takım</p>
+                            <p><i class="fas fa-star mr-2"></i>Platinum Seviye</p>
+                            <p><i class="fas fa-map-marker-alt mr-2"></i>Berlin</p>
+                        </div>
+                        <button class="w-full bg-gradient-to-r from-red-500 to-yellow-500 text-white py-2 rounded-lg font-semibold hover:from-red-600 hover:to-yellow-600 transition duration-300">
+                            Profil
+                        </button>
+                    </div>
+
+                    <!-- USA Leader -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 text-center card-hover fade-in">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-600 to-red-600 rounded-full mx-auto mb-4 flex items-center justify-center text-2xl">
+                            🇺🇸
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-800 mb-2">Sarah JOHNSON</h4>
+                        <p class="text-blue-600 font-semibold mb-3">ABD Bölge Lideri</p>
+                        <div class="text-sm text-gray-600 space-y-1 mb-4">
+                            <p><i class="fas fa-users mr-2"></i>4,800+ Takım</p>
+                            <p><i class="fas fa-trophy mr-2"></i>Diamond Seviye</p>
+                            <p><i class="fas fa-map-marker-alt mr-2"></i>New York</p>
+                        </div>
+                        <button class="w-full bg-gradient-to-r from-blue-600 to-red-600 text-white py-2 rounded-lg font-semibold hover:from-blue-700 hover:to-red-700 transition duration-300">
+                            Profil
+                        </button>
+                    </div>
+
+                    <!-- UK Leader -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 text-center card-hover fade-in">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-700 to-red-600 rounded-full mx-auto mb-4 flex items-center justify-center text-2xl">
+                            🇬🇧
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-800 mb-2">James SMITH</h4>
+                        <p class="text-blue-700 font-semibold mb-3">İngiltere Bölge Lideri</p>
+                        <div class="text-sm text-gray-600 space-y-1 mb-4">
+                            <p><i class="fas fa-users mr-2"></i>2,900+ Takım</p>
+                            <p><i class="fas fa-star mr-2"></i>Platinum Seviye</p>
+                            <p><i class="fas fa-map-marker-alt mr-2"></i>London</p>
+                        </div>
+                        <button class="w-full bg-gradient-to-r from-blue-700 to-red-600 text-white py-2 rounded-lg font-semibold hover:from-blue-800 hover:to-red-700 transition duration-300">
+                            Profil
+                        </button>
+                    </div>
+
+                    <!-- France Leader -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 text-center card-hover fade-in">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-600 to-red-600 rounded-full mx-auto mb-4 flex items-center justify-center text-2xl">
+                            🇫🇷
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-800 mb-2">Marie DUBOIS</h4>
+                        <p class="text-blue-600 font-semibold mb-3">Fransa Bölge Lideri</p>
+                        <div class="text-sm text-gray-600 space-y-1 mb-4">
+                            <p><i class="fas fa-users mr-2"></i>2,100+ Takım</p>
+                            <p><i class="fas fa-gem mr-2"></i>Gold Seviye</p>
+                            <p><i class="fas fa-map-marker-alt mr-2"></i>Paris</p>
+                        </div>
+                        <button class="w-full bg-gradient-to-r from-blue-600 to-red-600 text-white py-2 rounded-lg font-semibold hover:from-blue-700 hover:to-red-700 transition duration-300">
+                            Profil
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Global Stats -->
+                <div class="mt-12 bg-gradient-to-r from-indigo-100 to-purple-100 rounded-2xl p-8">
+                    <div class="text-center mb-6">
+                        <h4 class="text-2xl font-bold text-gray-800 mb-2">Global Network Gücümüz</h4>
+                        <p class="text-gray-600">Dünya çapında büyüyen network marketing ailemiz</p>
+                    </div>
+                    <div class="grid md:grid-cols-4 gap-8 text-center">
+                        <div>
+                            <div class="text-4xl mb-3">🌍</div>
+                            <div class="text-3xl font-bold text-indigo-600 mb-2">15</div>
+                            <div class="text-gray-600">Aktif Ülke</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl mb-3">🏙️</div>
+                            <div class="text-3xl font-bold text-purple-600 mb-2">127</div>
+                            <div class="text-gray-600">Şehir</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl mb-3">👥</div>
+                            <div class="text-3xl font-bold text-pink-600 mb-2">25,000+</div>
+                            <div class="text-gray-600">Aktif Üye</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl mb-3">💎</div>
+                            <div class="text-3xl font-bold text-yellow-600 mb-2">47</div>
+                            <div class="text-gray-600">Diamond Lider</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates" class="py-20 bg-gradient-to-br from-indigo-50 to-purple-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Sertifikalar & Belgeler</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Uluslararası standartlarda aldığımız sertifikalar ve kalite belgeleri
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8 mb-12">
+                <!-- ISO Certificate -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover fade-in">
+                    <div class="bg-gradient-to-br from-blue-600 to-indigo-700 p-6 text-center text-white">
+                        <div class="w-20 h-20 bg-white bg-opacity-20 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-certificate text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">ISO 9001:2015</h3>
+                        <p class="text-blue-200 mt-2">Kalite Yönetim Sistemi</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-3 text-sm text-gray-600 mb-6">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span>Uluslararası Kalite Standardı</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-calendar text-blue-500 mr-3"></i>
+                                <span>Geçerlilik: 2024-2027</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-building text-purple-500 mr-3"></i>
+                                <span>TÜV SÜD Onaylı</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 rounded-xl font-semibold hover:from-blue-700 hover:to-indigo-700 transition duration-300">
+                            <i class="fas fa-download mr-2"></i>
+                            Sertifikayı İndir
+                        </button>
+                    </div>
+                </div>
+
+                <!-- GMP Certificate -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover fade-in">
+                    <div class="bg-gradient-to-br from-green-600 to-emerald-700 p-6 text-center text-white">
+                        <div class="w-20 h-20 bg-white bg-opacity-20 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">GMP Sertifikası</h3>
+                        <p class="text-green-200 mt-2">İyi Üretim Uygulamaları</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-3 text-sm text-gray-600 mb-6">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span>FDA Onaylı Üretim</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-calendar text-blue-500 mr-3"></i>
+                                <span>Geçerlilik: 2024-2026</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-microscope text-purple-500 mr-3"></i>
+                                <span>Laboratuvar Testli</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-gradient-to-r from-green-600 to-emerald-600 text-white py-3 rounded-xl font-semibold hover:from-green-700 hover:to-emerald-700 transition duration-300">
+                            <i class="fas fa-download mr-2"></i>
+                            Sertifikayı İndir
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Halal Certificate -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover fade-in">
+                    <div class="bg-gradient-to-br from-purple-600 to-pink-700 p-6 text-center text-white">
+                        <div class="w-20 h-20 bg-white bg-opacity-20 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-star-and-crescent text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Helal Sertifikası</h3>
+                        <p class="text-purple-200 mt-2">İslami Uygunluk Belgesi</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-3 text-sm text-gray-600 mb-6">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span>Diyanet Onaylı</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-calendar text-blue-500 mr-3"></i>
+                                <span>Geçerlilik: 2024-2025</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-globe text-purple-500 mr-3"></i>
+                                <span>Uluslararası Geçerli</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-xl font-semibold hover:from-purple-700 hover:to-pink-700 transition duration-300">
+                            <i class="fas fa-download mr-2"></i>
+                            Sertifikayı İndir
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Certificates Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center card-hover fade-in">
+                    <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-leaf text-2xl text-white"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-gray-800 mb-2">Organik Sertifikası</h4>
+                    <p class="text-gray-600 text-sm mb-4">ECOCERT Onaylı</p>
+                    <button class="text-orange-600 hover:text-orange-700 font-semibold">
+                        <i class="fas fa-eye mr-1"></i>Görüntüle
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center card-hover fade-in">
+                    <div class="w-16 h-16 bg-gradient-to-br from-teal-500 to-cyan-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-recycle text-2xl text-white"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-gray-800 mb-2">Çevre Sertifikası</h4>
+                    <p class="text-gray-600 text-sm mb-4">ISO 14001</p>
+                    <button class="text-teal-600 hover:text-teal-700 font-semibold">
+                        <i class="fas fa-eye mr-1"></i>Görüntüle
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center card-hover fade-in">
+                    <div class="w-16 h-16 bg-gradient-to-br from-yellow-500 to-orange-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-award text-2xl text-white"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-gray-800 mb-2">Mükemmellik Ödülü</h4>
+                    <p class="text-gray-600 text-sm mb-4">2023 Yılı</p>
+                    <button class="text-yellow-600 hover:text-yellow-700 font-semibold">
+                        <i class="fas fa-eye mr-1"></i>Görüntüle
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center card-hover fade-in">
+                    <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-blue-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-handshake text-2xl text-white"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-gray-800 mb-2">Etik Ticaret</h4>
+                    <p class="text-gray-600 text-sm mb-4">Fair Trade</p>
+                    <button class="text-indigo-600 hover:text-indigo-700 font-semibold">
+                        <i class="fas fa-eye mr-1"></i>Görüntüle
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Member Back Office Section -->
+    <section id="backoffice" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Üye Back Office Sistemi</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Satış yapmanız, takımınızı yönetmeniz ve gelirlerinizi takip etmeniz için gelişmiş back office sistemi
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center mb-16">
+                <div class="fade-in">
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-100 rounded-2xl p-8">
+                        <div class="text-center mb-8">
+                            <div class="w-20 h-20 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-user-circle text-3xl text-white"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Üye Girişi</h3>
+                            <p class="text-gray-600">Back office sisteminize güvenli giriş yapın</p>
+                        </div>
+                        
+                        <form class="space-y-4">
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Üye Numarası</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300" placeholder="Üye numaranızı girin">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Şifre</label>
+                                <input type="password" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300" placeholder="Şifrenizi girin">
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                    <span class="ml-2 text-sm text-gray-600">Beni hatırla</span>
+                                </label>
+                                <a href="#" class="text-sm text-blue-600 hover:text-blue-700">Şifremi unuttum?</a>
+                            </div>
+                            <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-4 rounded-xl font-bold text-lg hover:from-blue-700 hover:to-indigo-700 transition duration-300">
+                                <i class="fas fa-sign-in-alt mr-2"></i>
+                                Giriş Yap
+                            </button>
+                        </form>
+                        
+                        <div class="mt-6 text-center">
+                            <p class="text-gray-600">Henüz üye değil misiniz?</p>
+                            <button class="text-blue-600 hover:text-blue-700 font-semibold mt-2">
+                                <i class="fas fa-user-plus mr-1"></i>
+                                Hemen Üye Ol
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-in">
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6">Back Office Özellikleri</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-chart-line text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800 mb-2">Satış Takibi</h4>
+                                <p class="text-gray-600">Günlük, haftalık ve aylık satış performansınızı detaylı olarak takip edin. Grafik ve raporlarla analiz yapın.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-users text-blue-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800 mb-2">Takım Yönetimi</h4>
+                                <p class="text-gray-600">Alt hattınızdaki üyeleri görüntüleyin, performanslarını takip edin ve motivasyon araçlarını kullanın.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-wallet text-purple-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800 mb-2">Gelir Takibi</h4>
+                                <p class="text-gray-600">Komisyon gelirinizi, bonuslarınızı ve ödemelerinizi anlık olarak takip edin. Detaylı gelir raporları alın.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-shopping-cart text-orange-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800 mb-2">Online Satış</h4>
+                                <p class="text-gray-600">Kişisel satış linkinizle online satış yapın. Müşteri siparişlerini takip edin ve yönetin.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sales Tools Section -->
+            <div class="bg-gradient-to-br from-gray-50 to-blue-50 rounded-3xl p-8 lg:p-12">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-gray-800 mb-4">Satış Araçlarınız</h3>
+                    <p class="text-xl text-gray-600">Başarılı satışlar için ihtiyacınız olan tüm araçlar</p>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- Personal Sales Link -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-link text-2xl text-white"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-gray-800 mb-2">Kişisel Satış Linki</h4>
+                            <p class="text-gray-600 text-sm">Özel satış linkinizle online satış yapın</p>
+                        </div>
+                        
+                        <div class="bg-gray-50 rounded-xl p-4 mb-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-600 truncate">nexteaglesteam.com/member/12345</span>
+                                <button class="text-green-600 hover:text-green-700" onclick="copyToClipboard('nexteaglesteam.com/member/12345')">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Bu ay tıklanma:</span>
+                                <span class="font-semibold text-green-600">1,247</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Dönüşüm oranı:</span>
+                                <span class="font-semibold text-blue-600">%12.5</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Toplam satış:</span>
+                                <span class="font-semibold text-purple-600">₺45,680</span>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full mt-6 bg-gradient-to-r from-green-600 to-emerald-600 text-white py-3 rounded-xl font-semibold hover:from-green-700 hover:to-emerald-700 transition duration-300">
+                            <i class="fas fa-share mr-2"></i>
+                            Linki Paylaş
+                        </button>
+                    </div>
+
+                    <!-- Marketing Materials -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-images text-2xl text-white"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-gray-800 mb-2">Pazarlama Materyalleri</h4>
+                            <p class="text-gray-600 text-sm">Profesyonel tasarım materyalleri</p>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-file-image text-blue-500 mr-3"></i>
+                                    <span class="text-sm font-medium">Ürün Görselleri</span>
+                                </div>
+                                <button class="text-blue-600 hover:text-blue-700">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-file-video text-purple-500 mr-3"></i>
+                                    <span class="text-sm font-medium">Tanıtım Videoları</span>
+                                </div>
+                                <button class="text-purple-600 hover:text-purple-700">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-file-pdf text-red-500 mr-3"></i>
+                                    <span class="text-sm font-medium">Ürün Katalogları</span>
+                                </div>
+                                <button class="text-red-600 hover:text-red-700">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-bullhorn text-orange-500 mr-3"></i>
+                                    <span class="text-sm font-medium">Sosyal Medya İçerikleri</span>
+                                </div>
+                                <button class="text-orange-600 hover:text-orange-700">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full mt-6 bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 rounded-xl font-semibold hover:from-blue-700 hover:to-indigo-700 transition duration-300">
+                            <i class="fas fa-folder-open mr-2"></i>
+                            Tüm Materyaller
+                        </button>
+                    </div>
+
+                    <!-- Training & Support -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-graduation-cap text-2xl text-white"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-gray-800 mb-2">Eğitim & Destek</h4>
+                            <p class="text-gray-600 text-sm">Sürekli gelişim için eğitim kaynakları</p>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-play-circle text-green-500 mr-3"></i>
+                                    <span class="text-sm font-medium">Satış Eğitimleri</span>
+                                </div>
+                                <span class="text-xs bg-green-100 text-green-600 px-2 py-1 rounded-full">12 Video</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-book text-blue-500 mr-3"></i>
+                                    <span class="text-sm font-medium">Ürün Bilgileri</span>
+                                </div>
+                                <span class="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded-full">8 Rehber</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-comments text-purple-500 mr-3"></i>
+                                    <span class="text-sm font-medium">Canlı Webinarlar</span>
+                                </div>
+                                <span class="text-xs bg-purple-100 text-purple-600 px-2 py-1 rounded-full">Haftalık</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-headset text-orange-500 mr-3"></i>
+                                    <span class="text-sm font-medium">7/24 Destek</span>
+                                </div>
+                                <span class="text-xs bg-orange-100 text-orange-600 px-2 py-1 rounded-full">Aktif</span>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full mt-6 bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-xl font-semibold hover:from-purple-700 hover:to-pink-700 transition duration-300">
+                            <i class="fas fa-rocket mr-2"></i>
+                            Eğitimlere Başla
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center mb-16">
+                <div class="fade-in">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-6">Network Marketing'de Global Lider</h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        2016 yılından beri network marketing sektöründe faaliyet gösteren şirketimiz, 
+                        15 farklı ülkede 25,000+ kişinin finansal özgürlük yolculuğunda rehberlik etmektedir.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8">
+                        Türkiye'den başlayarak Avrupa, Amerika ve Avustralya'ya uzanan global ağımızla, 
+                        uluslararası network marketing dünyasında güçlü bir konuma sahip olduk.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600 mb-2">25,000+</div>
+                            <div class="text-gray-600">Global Aktif Üye</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-green-600 mb-2">15</div>
+                            <div class="text-gray-600">Ülke</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-purple-600 mb-2">8+</div>
+                            <div class="text-gray-600">Yıllık Deneyim</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-red-600 mb-2">98%</div>
+                            <div class="text-gray-600">Başarı Oranı</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <div class="bg-gradient-to-br from-blue-100 to-purple-100 rounded-2xl p-8">
+                        <div class="text-center">
+                            <i class="fas fa-globe text-6xl text-blue-600 mb-6"></i>
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-4">Global Erişim</h3>
+                            <p class="text-gray-600 mb-6">
+                                15 ülkede faaliyet gösteren güçlü uluslararası ağımız ile 
+                                dünya çapında network marketing fırsatları sunuyoruz.
+                            </p>
+                            <div class="flex justify-center space-x-2 flex-wrap">
+                                <span class="bg-white px-3 py-1 rounded-full text-sm font-medium m-1">🇹🇷 Türkiye</span>
+                                <span class="bg-white px-3 py-1 rounded-full text-sm font-medium m-1">🇩🇪 Almanya</span>
+                                <span class="bg-white px-3 py-1 rounded-full text-sm font-medium m-1">🇺🇸 ABD</span>
+                                <span class="bg-white px-3 py-1 rounded-full text-sm font-medium m-1">🇬🇧 İngiltere</span>
+                                <span class="bg-white px-3 py-1 rounded-full text-sm font-medium m-1">🇫🇷 Fransa</span>
+                                <span class="bg-white px-3 py-1 rounded-full text-sm font-medium m-1">🇨🇦 Kanada</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mission Vision Values -->
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="text-center fade-in">
+                    <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-bullseye text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Misyonumuz</h3>
+                    <p class="text-gray-600">
+                        İnsanların finansal özgürlüklerine kavuşmalarını sağlamak ve dünya çapında 
+                        güçlü bir network marketing topluluğu oluşturmak.
+                    </p>
+                </div>
+                
+                <div class="text-center fade-in">
+                    <div class="w-20 h-20 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-eye text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Vizyonumuz</h3>
+                    <p class="text-gray-600">
+                        Global network marketing sektöründe lider konumda olmak ve 
+                        sürdürülebilir büyüme ile milyonlarca hayata dokunmak.
+                    </p>
+                </div>
+                
+                <div class="text-center fade-in">
+                    <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-heart text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Değerlerimiz</h3>
+                    <p class="text-gray-600">
+                        Dürüstlük, şeffaflık, takım ruhu, sürekli gelişim ve 
+                        karşılıklı başarı odaklı çalışma prensiplerimiz.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">İletişime Geçin</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Network marketing yolculuğunuza başlamak için bizimle iletişime geçin
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="fade-in">
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <h3 class="text-2xl font-semibold mb-6">Mesaj Gönderin</h3>
+                        <form class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Ad Soyad</label>
+                                    <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300" placeholder="Adınızı girin">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Telefon</label>
+                                    <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300" placeholder="Telefon numaranız">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">E-posta</label>
+                                <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300" placeholder="E-posta adresiniz">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">İlgi Alanınız</label>
+                                <select class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300">
+                                    <option>Network Marketing'e Başlamak</option>
+                                    <option>Ürün Bilgisi</option>
+                                    <option>Liderlik Programı</option>
+                                    <option>Uluslararası Fırsatlar</option>
+                                    <option>Diğer</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Mesajınız</label>
+                                <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300" placeholder="Mesajınızı yazın..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 rounded-xl font-bold text-lg hover:from-blue-700 hover:to-purple-700 transition duration-300">
+                                <i class="fas fa-paper-plane mr-2"></i>
+                                Mesaj Gönder
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="fade-in space-y-8">
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <h3 class="text-2xl font-semibold mb-6">İletişim Bilgileri</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Merkez Ofis</h4>
+                                    <p class="text-gray-600">Maslak Mahallesi, Büyükdere Cad. No:123<br>Sarıyer/İstanbul</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Telefon</h4>
+                                    <p class="text-gray-600">+90 212 123 45 67<br>+90 532 123 45 67</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mr-4">
+                                    <i class="fas fa-envelope text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">E-posta</h4>
+                                    <p class="text-gray-600">info@nexteaglesteam.com<br>destek@nexteaglesteam.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <h3 class="text-xl font-semibold mb-4">Sosyal Medya</h3>
+                        <div class="grid grid-cols-3 gap-4">
+                            <a href="#" class="bg-blue-600 text-white p-4 rounded-xl text-center hover:bg-blue-700 transition duration-300">
+                                <i class="fab fa-facebook-f text-2xl mb-2"></i>
+                                <div class="text-sm">Facebook</div>
+                            </a>
+                            <a href="#" class="bg-pink-600 text-white p-4 rounded-xl text-center hover:bg-pink-700 transition duration-300">
+                                <i class="fab fa-instagram text-2xl mb-2"></i>
+                                <div class="text-sm">Instagram</div>
+                            </a>
+                            <a href="#" class="bg-blue-800 text-white p-4 rounded-xl text-center hover:bg-blue-900 transition duration-300">
+                                <i class="fab fa-linkedin-in text-2xl mb-2"></i>
+                                <div class="text-sm">LinkedIn</div>
+                            </a>
+                            <a href="#" class="bg-red-600 text-white p-4 rounded-xl text-center hover:bg-red-700 transition duration-300">
+                                <i class="fab fa-youtube text-2xl mb-2"></i>
+                                <div class="text-sm">YouTube</div>
+                            </a>
+                            <a href="#" class="bg-blue-400 text-white p-4 rounded-xl text-center hover:bg-blue-500 transition duration-300">
+                                <i class="fab fa-twitter text-2xl mb-2"></i>
+                                <div class="text-sm">Twitter</div>
+                            </a>
+                            <a href="#" class="bg-green-500 text-white p-4 rounded-xl text-center hover:bg-green-600 transition duration-300">
+                                <i class="fab fa-whatsapp text-2xl mb-2"></i>
+                                <div class="text-sm">WhatsApp</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold gradient-text mb-4">
+                        <i class="fas fa-network-wired mr-2"></i>
+                        NextEaglesTeam
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        Global network marketing dünyasında lider konumda olan şirketimiz, 
+                        15 ülkede 25,000+ üye ile büyümeye devam ediyor.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-blue-400 rounded-full flex items-center justify-center hover:bg-blue-500 transition duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center hover:bg-pink-700 transition duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-blue-800 rounded-full flex items-center justify-center hover:bg-blue-900 transition duration-300">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Hızlı Linkler</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition duration-300">Ana Sayfa</a></li>
+                        <li><a href="#products" class="hover:text-white transition duration-300">Ürünler</a></li>
+                        <li><a href="#team" class="hover:text-white transition duration-300">Lider Kadro</a></li>
+                        <li><a href="#certificates" class="hover:text-white transition duration-300">Sertifikalar</a></li>
+                        <li><a href="#backoffice" class="hover:text-white transition duration-300">Back Office</a></li>
+                        <li><a href="#about" class="hover:text-white transition duration-300">Hakkımızda</a></li>
+                        <li><a href="#contact" class="hover:text-white transition duration-300">İletişim</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Ürün Kategorileri</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition duration-300">Sağlık Takviyeleri</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Güzellik & Bakım</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Fitness & Spor</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Ev & Yaşam</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Premium Koleksiyon</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">İletişim</h4>
+                    <div class="space-y-3 text-gray-400">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-3"></i>
+                            <span>Maslak Mah. Büyükdere Cad. No:123<br>Sarıyer/İstanbul</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone mr-3"></i>
+                            <span>+90 212 123 45 67</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope mr-3"></i>
+                            <span>info@nexteaglesteam.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 NextEaglesTeam. Tüm hakları saklıdır. | Gizlilik Politikası | Kullanım Şartları</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Stats counter animation
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current).toLocaleString();
+            }, 20);
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    
+                    // Animate counters
+                    const counters = entry.target.querySelectorAll('.stats-counter');
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        animateCounter(counter, target);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Video play functionality
+        function playVideo(videoId) {
+            const videoContainer = document.getElementById(videoId);
+            const thumbnail = videoContainer.previousElementSibling;
+            
+            thumbnail.style.display = 'none';
+            videoContainer.classList.remove('hidden');
+            
+            const video = videoContainer.querySelector('video');
+            if (video) {
+                video.play();
+            }
+        }
+
+        // Active navigation highlighting
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('text-blue-600', 'font-semibold');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-blue-600', 'font-semibold');
+                }
+            });
+        });
+
+        // Copy to clipboard function
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                alert('Link kopyalandı: ' + text);
+            }).catch(function(err) {
+                console.error('Kopyalama hatası: ', err);
+            });
+        }
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Mesajınız başarıyla gönderildi! En kısa sürede size dönüş yapacağız.');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97a05cfda311e34a',t:'MTc1NzAxOTA2OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
